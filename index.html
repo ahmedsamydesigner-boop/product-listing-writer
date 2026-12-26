@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Listing Writer — كاتب إعلانات المنتجات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topRow">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <div>
+          <h1 id="appTitle">Product Listing Writer</h1>
+          <p class="tag" id="appTag">A name or a photo in, a ready listing out — Arabic and English.</p>
+        </div>
+      </div>
+      <div class="topActions">
+        <button id="settingsBtn" class="ghost" type="button" aria-expanded="false" title="API key and model">⚙ <span id="settingsLabel">Settings</span></button>
+        <button id="langBtn" class="ghost pill" type="button">ع</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="settings" class="card settings" hidden>
+      <div class="fieldRow">
+        <div class="grow">
+          <label class="lbl" for="apiKey" id="lblKey">Gemini API key</label>
+          <input id="apiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          <p class="hint"><span id="keyHint">Free key from</span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> — <span id="keyHint2">it stays in this browser and is never sent anywhere else.</span></p>
+        </div>
+        <div class="modelBox">
+          <label class="lbl" for="model" id="lblModel">Model</label>
+          <select id="model"></select>
+        </div>
+      </div>
+      <div class="settingsFoot">
+        <button id="saveSettings" class="primary small" type="button" data-i18n="save">Save</button>
+        <span id="saveNote" class="note"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="fieldRow">
+        <div class="grow">
+          <label class="lbl" for="name" id="lblName">Product name</label>
+          <input id="name" type="text" placeholder="طقم أكواب سيراميك 6 قطع">
+        </div>
+        <div>
+          <label class="lbl" for="market" id="lblMarket">Marketplace</label>
+          <select id="market">
+            <option value="عام (متجر إلكتروني)" data-i18n="mGeneral">General store</option>
+            <option value="أمازون" data-i18n="mAmazon">Amazon</option>
+            <option value="نون" data-i18n="mNoon">Noon</option>
+            <option value="شوبيفاي" data-i18n="mShopify">Shopify</option>
+            <option value="إنستجرام / فيسبوك" data-i18n="mSocial">Instagram / Facebook</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fieldRow top">
+        <div class="grow">
+          <label class="lbl" for="details" id="lblDetails">Extra details (optional)</label>
+          <textarea id="details" rows="3" placeholder="الخامة، المقاسات، الألوان، الجمهور، السعر، أي ميزة مهمة…"></textarea>
+        </div>
+        <div class="photoBox">
+          <label class="lbl" id="lblPhoto">Product photo (optional)</label>
+          <div id="drop" class="drop" tabindex="0">
+            <input id="photo" type="file" accept="image/*" hidden>
+            <img id="thumb" alt="" hidden>
+            <span id="dropText">Drop or click</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="go" class="primary" type="button" data-i18n="generate">Write the listing</button>
+        <span id="status" class="status"></span>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <article class="card result" id="cardAr" dir="rtl">
+        <header class="resultHead">
+          <h2>العربية</h2>
+          <button class="ghost small copyAll" data-lang="ar" type="button">نسخ الكل</button>
+        </header>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">العنوان</span><span class="count" data-count="ar.title"></span></div>
+          <p class="value" id="arTitle" dir="auto"></p>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">نقاط البيع</span><span class="count"></span></div>
+          <ul id="arBullets" class="bullets"></ul>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">الوصف</span><span class="count" data-count="ar.description"></span></div>
+          <p class="value" id="arDescription" dir="auto"></p>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">كلمات مفتاحية</span><span class="count"></span></div>
+          <div id="arKeywords" class="chips"></div>
+        </div>
+      </article>
+
+      <article class="card result" id="cardEn" dir="ltr">
+        <header class="resultHead">
+          <h2>English</h2>
+          <button class="ghost small copyAll" data-lang="en" type="button">Copy all</button>
+        </header>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">Title</span><span class="count" data-count="en.title"></span></div>
+          <p class="value" id="enTitle" dir="auto"></p>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">Bullets</span><span class="count"></span></div>
+          <ul id="enBullets" class="bullets"></ul>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">Description</span><span class="count" data-count="en.description"></span></div>
+          <p class="value" id="enDescription" dir="auto"></p>
+        </div>
+        <div class="block">
+          <div class="blockHead"><span class="lbl">Keywords</span><span class="count"></span></div>
+          <div id="enKeywords" class="chips"></div>
+        </div>
+      </article>
+    </section>
+
+    <p class="foot" id="foot">Nothing is stored on a server. The key and the listings stay in your browser; only the Gemini call itself leaves the page.</p>
+  </main>
+
+  <script src="gemini.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
